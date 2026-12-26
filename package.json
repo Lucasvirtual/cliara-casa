@@ -1,0 +1,13 @@
+{
+  "name": "cliara-home-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cliara Casa — agente local que monitora internet, rede, servidor e Home Assistant e avisa pelo Telegram",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,17 @@
+# Cliara Casa — agente que roda no seu servidor (Umbrel) e avisa pelo Telegram.
+# Uso:  docker compose up -d --build
+services:
+  cliara-casa:
+    build: .
+    container_name: cliara-casa
+    restart: unless-stopped
+    network_mode: host # necessário para enxergar a rede local (MAC dos aparelhos)
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    env_file:
+      - .env
+    volumes:
+      - ./data:/data
+      - /:/host:ro # só leitura — para medir o espaço em disco do servidor
+      - /var/run/docker.sock:/var/run/docker.sock:ro # só leitura — avisa se algum app parar
